@@ -13,7 +13,7 @@ We offer calendar content for:
 241 countries and territories, plus 885 regional and school holiday calendars in 18 countries, official and notable days, 8 religions and the UN, including background information on holidays where available.
 
 ##### Sports schedules
-32 sports, 400+ competitions and 13,800+ calendars for competitions, teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
+32 sports, 400+ competitions and 14,000+ calendars for competitions, teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
 
 ##### TV Shows
 14 days of listings for about 2,300 channels and 100,000+ programs in 20 countries in North America and Europe, including show details such as episode descriptions, cast lists, and premiere/rerun information.

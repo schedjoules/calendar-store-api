@@ -9,7 +9,7 @@ Generated from the markdown files in this repository by .github/scripts/build_ll
 
 ## SchedJoules Calendar Service API
 
-This API provides access to the SchedJoules Public Calendar Service: public calendars for holidays, sports, TV, weather, financial events and more, for desktop, web and mobile applications: about 123,500 calendars in 27 languages.
+This API provides access to the SchedJoules Public Calendar Service: public calendars for holidays, sports, TV, weather, financial events and more, for desktop, web and mobile applications: about 138,000 calendars in 27 languages.
 
 **New here? Start with the [Integration Guide](https://github.com/schedjoules/calendar-store-api/blob/master/details/integration_guide.md).** Reading this with a coding agent? Give it [AGENTS.md](https://github.com/schedjoules/calendar-store-api/blob/master/AGENTS.md) and [llms-full.txt](https://github.com/schedjoules/calendar-store-api/blob/master/llms-full.txt), which holds every page in one file. Example responses and feeds are in [examples/](https://github.com/schedjoules/calendar-store-api/tree/master/examples).
 
@@ -1590,7 +1590,7 @@ We offer calendar content for:
 241 countries and territories, plus 885 regional and school holiday calendars in 18 countries, official and notable days, 8 religions and the UN, including background information on holidays where available.
 
 ##### Sports schedules
-32 sports, 400+ competitions and 13,800+ calendars for competitions, teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
+32 sports, 400+ competitions and 14,000+ calendars for competitions, teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
 
 ##### TV Shows
 14 days of listings for about 2,300 channels and 100,000+ programs in 20 countries in North America and Europe, including show details such as episode descriptions, cast lists, and premiere/rerun information.
