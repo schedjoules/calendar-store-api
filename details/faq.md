@@ -1,7 +1,7 @@
 ## Frequently Asked Questions
 
 #### What content do you offer via your API?
-We offer calendar content for:
+About 138,000 calendars, counted as every calendar reachable in the catalogue (December 2026). We offer calendar content for:
 * Holidays
 * Sports schedules
 * TV Shows
@@ -25,7 +25,7 @@ We offer calendar content for:
 87 indices and 6,000+ companies. AGMs, publications, and results, including company information (website, IR page, IR contact), presentations, and webcasts where available.
 
 ##### Lifestyle
-Moon phases, name days, week numbers and day numbers. In the SchedJoules apps also a pregnancy calendar and countdowns, see [Pregnancy and Countdown Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/user_input_calendars.md).
+Moon phases, name days for 24 countries, week numbers and day numbers. Releases: movies (US, UK, Germany, France, Netherlands), video games (PC, PlayStation 5, Xbox Series X|S, Nintendo Switch and Switch 2) and albums. Space: the Astronomy and Space Calendar (including eclipses) and Rocket Launches. Also Tech Events, Shopping and Sales, and payment dates for German child benefit (Kindergeld) and Dutch student finance (Stufi). In the SchedJoules apps also a pregnancy calendar and countdowns, see [Pregnancy and Countdown Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/user_input_calendars.md).
 
 #### What makes your content different from publicly available calendars?
 The quality and breadth of our content, the number of supported languages, the ease of integration across all major platforms via our API, and our dedicated editorial and customer support team are just a few of the factors that set us apart.
