@@ -1,18 +1,23 @@
 ## Languages
 
-The API and most calendar content are available in 18 languages:
+The API and most calendar content are available in 27 languages:
 
 | Code | Language | Code | Language |
 |---|---|---|---|
-| `ar` | Arabic | `ko` | Korean |
-| `da` | Danish | `nl` | Dutch |
-| `de` | German | `no` | Norwegian |
-| `en` | English | `pl` | Polish |
-| `es` | Spanish | `pt` | Portuguese |
-| `fi` | Finnish | `ru` | Russian |
-| `fr` | French | `sv` | Swedish |
-| `it` | Italian | `tr` | Turkish |
-| `ja` | Japanese | `zh` | Chinese |
+| `ar` | Arabic | `ms` | Malay |
+| `cs` | Czech | `nl` | Dutch |
+| `da` | Danish | `no` | Norwegian |
+| `de` | German | `pl` | Polish |
+| `el` | Greek | `pt` | Portuguese |
+| `en` | English | `ro` | Romanian |
+| `es` | Spanish | `ru` | Russian |
+| `fi` | Finnish | `sv` | Swedish |
+| `fr` | French | `tr` | Turkish |
+| `hu` | Hungarian | `uk` | Ukrainian |
+| `id` | Indonesian | `vi` | Vietnamese |
+| `it` | Italian | `zh` | Chinese (Simplified) |
+| `ja` | Japanese | `zh-Hant` | Chinese (Traditional) |
+| `ko` | Korean |  | |
 
 The current list:
 

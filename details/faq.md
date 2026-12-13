@@ -10,19 +10,19 @@ We offer calendar content for:
 * Lifestyle
 
 ##### Holidays
-241 countries (13 with school holidays), 350 regions, official and notable days, 8 religions and the UN, including background information on holidays where available.
+241 countries and territories, plus 885 regional and school holiday calendars in 18 countries, official and notable days, 8 religions and the UN, including background information on holidays where available.
 
 ##### Sports schedules
-85 sports, 2,600+ competitions, 99,000+ teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
+32 sports, 400+ competitions and 13,800+ calendars for competitions, teams and athletes, including results, scorers, line-ups, substitutions, referees, and standings tables where available.
 
 ##### TV Shows
-14 days of listings for 2,500+ channels and 100,000+ programs in North America and Western Europe, including show details such as episode descriptions, cast lists, and premiere/rerun information.
+14 days of listings for about 2,300 channels and 100,000+ programs in 20 countries in North America and Europe, including show details such as episode descriptions, cast lists, and premiere/rerun information.
 
 ##### Weather forecasts
 150,000 cities, 16 days ahead: daily minimum and maximum temperature, conditions, humidity and wind, with a detail line every 3 hours.
 
 ##### Company Events
-28 indices and 2,000+ companies. AGMs, publications, and results, including company information (website, IR page, IR contact), presentations, and webcasts where available.
+87 indices and 6,000+ companies. AGMs, publications, and results, including company information (website, IR page, IR contact), presentations, and webcasts where available.
 
 ##### Lifestyle
 Moon phases, name days, week numbers and day numbers. In the SchedJoules apps also a pregnancy calendar and countdowns, see [Pregnancy and Countdown Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/user_input_calendars.md).
@@ -58,7 +58,7 @@ We welcome suggestions. Please contact us to discuss further.
 We make every reasonable effort to maintain service availability. Our current uptime is very close to 100%. We operate a highly scalable infrastructure, and reliability is one of our core priorities.
 
 #### What languages is the content available in?
-The API is available in 18 languages: English, Spanish, German, Italian, French, Portuguese, Dutch, Chinese, Japanese, Korean, Russian, Swedish, Danish, Norwegian, Finnish, Turkish, Polish and Arabic. Most calendar content is available in these languages as well. See [Languages](https://github.com/schedjoules/calendar-store-api/blob/master/details/languages.md).
+The API is available in 27 languages: English, Spanish, German, Italian, French, Portuguese, Dutch, Chinese (Simplified and Traditional), Japanese, Korean, Russian, Swedish, Danish, Norwegian, Finnish, Turkish, Polish, Arabic, Czech, Greek, Hungarian, Indonesian, Malay, Romanian, Ukrainian and Vietnamese. Most calendar content is available in these languages as well. See [Languages](https://github.com/schedjoules/calendar-store-api/blob/master/details/languages.md).
 
 #### Can I store, resell, or redistribute your content?
 Some of our content is proprietary. Storage, resale, or redistribution is not permitted without our written approval. Clients may cache data locally for performance purposes only.
