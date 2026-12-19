@@ -13,7 +13,7 @@ JSCalendar can be used for subscribing and syncing too, but most calendar client
 
 ### Step 1: a key and the request basics
 
-Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to build everything; request your own key before you ship. Every API request needs:
+Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to explore, and [request your own key](https://www.schedjoules.com/api-key) to build: it uses the account route of step 3, as production does. Every API request needs:
 
 ```
 Authorization: Token token="{YOUR_API_KEY}"
@@ -41,7 +41,8 @@ Take the calendar item's `url` as it is, and append the user identifier:
 ```
 
 Rules:
-* `u` is a random identifier you create once per user (or install), at least 20 characters. A UUID works. Use the same value for every feed of that user, and as the account id in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md) if you use it.
+* `u` is a random identifier you create once per user (or install), at least 20 characters. A UUID works. Use the same value for every feed of that user, and as the account id in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md).
+* **Register the user first** when your key uses the account route (every key requested at schedjoules.com/api-key does): `POST /accounts/{u}/licenses` with a `product_id` and an `expiration_date`, see [Accounts](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md). Until then, and after that date, every feed of that user answers the `expired_subscription` placeholder (step B2). The test key does not need it.
 * Never remove or change the other parameters, `x` in particular: it identifies your API key on the feed.
 * A `url` that contains `{placeholders}` is a template. Fill every placeholder first (the weather calendar's `{location}` and units, see [Weather](https://github.com/schedjoules/calendar-store-api/blob/master/details/weather.md)). Never fetch or subscribe to a URL that still contains `{` or `%7B`.
 * The feed URL is per user. Do not log it or send it to analytics.
@@ -90,7 +91,7 @@ A feed never answers an access problem with an HTTP error. It answers `200` with
 | UID | Meaning | What your app should do |
 |---|---|---|
 | `no_access@schedjoules.com` | The URL is wrong: missing or invalid `x`, missing `u`, inactive key | A bug on your side. Do not show it as an event; log it and fix the URL |
-| `expired_subscription@schedjoules.com` | The user's access ended (for example an expired license in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md)) | Offer renewal; keep or hide the calendar |
+| `expired_subscription@schedjoules.com` | The user has no active license in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md): never registered, or the expiration date passed | Register or renew the user (step 3); keep or hide the calendar |
 | `expired_{language}@schedjoules.com` | The calendar itself was retired | Remove the subscription, or offer a replacement (step 5) |
 | `empty_{item_id}@schedjoules.com` | The calendar has no events in the date range right now | A normal state. Show "no upcoming events" rather than the event |
 
