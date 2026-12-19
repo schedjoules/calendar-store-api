@@ -4,7 +4,7 @@ Real responses from the API, for building and testing a client without a key of 
 
 ### responses/
 
-Captured on 2026-11-20 with the public test key; long lists are shortened.
+Captured on 2026-11-20 with the public test key, retired on 2026-12-20; long lists are shortened.
 
 | File | Request |
 |---|---|
