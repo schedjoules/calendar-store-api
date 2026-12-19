@@ -10,7 +10,7 @@ The iOS and Android SDKs and the Swift client library are deprecated: integrate 
 
 ## Set Yourself Up
 
-An API key is required. Request one at support@schedjoules.com; how keys are licensed is under [Licensing](#licensing).
+An API key is required. Request your own at [schedjoules.com/api-key](https://www.schedjoules.com/api-key); how keys are licensed is under [Licensing](#licensing). Questions go to support@schedjoules.com.
 
 You can explore the API with our test API key:
 ```
@@ -21,7 +21,7 @@ The test key gives access to the complete API, and every calendar URL it returns
 ## Licensing
 The API is licensed per app. The standard price is **EUR 0.06 per active user per month, with a minimum of EUR 300 per month**. A user counts as active in a month when they have at least one SchedJoules calendar in your app that month; users who only browse are not counted. Instead of the per-user price, we can also agree a revenue share on the payments your users make for calendar content.
 
-The test key above is free and gives the complete API with the next 5 events per calendar, so you can build and test your integration before agreeing anything. For a production key, write to support@schedjoules.com with your app name, platforms and expected number of users.
+The test key above is free and gives the complete API with the next 5 events per calendar, so you can build and test your integration before agreeing anything. When you want a key of your own, request it at [schedjoules.com/api-key](https://www.schedjoules.com/api-key): fill in your company and app details and accept the API terms, and you get a personal key for 30 days. For questions about licensing, write to support@schedjoules.com.
 
 ## Request Basics
 
