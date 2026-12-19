@@ -47,7 +47,7 @@ Keys issued under a separate agreement keep working as they always have: step 3 
 
 ## Licensing
 
-The API is licensed per app. The price is **EUR 0.06 per active user per month, with a minimum of EUR 300 per month**. A user counts as active in a month when they have at least one SchedJoules calendar in your app that month; users who only browse are not counted. Instead of the per-user price, we can also agree a revenue share on the payments your users make for calendar content.
+The API is licensed per app. The price is **EUR 0.06 per active user per month, with a minimum of EUR 300 per month**. A user counts as active in a month when they have at least one SchedJoules calendar in your app that month; users who only browse are not counted.
 
 Trial and production keys follow the same [API Terms of Service](https://www.schedjoules.com/api-terms); a production key is paid and returns every event. To move your key to production, reply to the mail that brought your key, or write to support@schedjoules.com with your app name, platforms and expected number of users.
 
@@ -120,7 +120,7 @@ Every screen where users browse, search or pick SchedJoules calendars shows the 
 * One key per app: do not share it or use it in another app.
 
 ### Rate Limits
-There are currently no rate limits. Requests are monitored, and we may reach out if we see a way to make your integration more efficient.
+Use of the API falls under a fair usage policy: there are no fixed rate limits, but requests are monitored, and we may reach out if we see a way to make your integration more efficient.
 
 ## More Information
 

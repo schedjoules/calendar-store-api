@@ -61,7 +61,7 @@ We make every reasonable effort to maintain service availability. Our current up
 The API is available in 27 languages: English, Spanish, German, Italian, French, Portuguese, Dutch, Chinese (Simplified and Traditional), Japanese, Korean, Russian, Swedish, Danish, Norwegian, Finnish, Turkish, Polish, Arabic, Czech, Greek, Hungarian, Indonesian, Malay, Romanian, Ukrainian and Vietnamese. Most calendar content is available in these languages as well. See [Languages](https://github.com/schedjoules/calendar-store-api/blob/master/details/languages.md).
 
 #### Can I store, resell, or redistribute your content?
-Some of our content is proprietary. Storage, resale, or redistribution is not permitted without our written approval. Clients may cache data locally for performance purposes only.
+No. All calendar content is proprietary. Show it only to the users of your app, store it only on the user's own device for performance, and do not resell, redistribute or offer it through another API or feed. See [Data Usage and Restrictions](https://github.com/schedjoules/calendar-store-api#data-usage-and-restrictions) and the [API Terms of Service](https://www.schedjoules.com/api-terms).
 
 #### Is there anything else I should know?
 Unless you have specific requirements, there are no setup costs.
