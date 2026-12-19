@@ -15,12 +15,7 @@ Public calendars for your app: holidays, sports, TV, weather, financial events a
 
 ## Set Yourself Up
 
-Take a first look with our public test key. It gives the complete API, and every calendar returns its real events, limited to the next 5:
-```
-curl 'https://api.schedjoules.com/pages/115673' -H 'Authorization: Token token="0443a55244bb2b6224fd48e0416f0d9c"'
-```
-
-Then build with your own key, in four steps.
+Build with your own key, in four steps.
 
 ### 1. Request a key
 
@@ -170,7 +165,7 @@ JSCalendar can be used for subscribing and syncing too, but most calendar client
 
 ### Step 1: a key and the request basics
 
-Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to explore, and [request your own key](https://www.schedjoules.com/api-key) to build: it uses the account route of step 4, as production does. Every API request needs:
+[Request your own key](https://www.schedjoules.com/api-key) to explore and build: it uses the account route of step 4, as production does. Every API request needs:
 
 ```
 Authorization: Token token="{YOUR_API_KEY}"
@@ -511,7 +506,7 @@ What the user sees before and after subscribing to one calendar.
 
   Use the platform's date picker and a sheet or a separate screen. Never subscribe to the template URL with its `{placeholders}` still in it.
 
-**With the test key** every calendar serves its real events, but only the next 5, so a Calendar screen previews at most 5 events and a synced calendar holds 5. That is expected and not a sync bug; your own key returns the whole calendar. To test the empty and placeholder states, load the files in [examples/feeds](https://github.com/schedjoules/calendar-store-api/tree/master/examples/feeds) instead of a live feed.
+**With a trial key** every calendar serves its real events, but only the next 5, so a Calendar screen previews at most 5 events and a synced calendar holds 5. That is expected and not a sync bug; a production key returns the whole calendar. To test the empty and placeholder states, load the files in [examples/feeds](https://github.com/schedjoules/calendar-store-api/tree/master/examples/feeds) instead of a live feed.
 
 ### My calendars
 
@@ -1082,7 +1077,7 @@ Optional GET parameters
 
 The parameter applies to every request that returns pages: `/pages`, `/pages/{page_id}`, search, and the top, new and next lists. A request without it never sees these pages, so an app that cannot fill the template does not show its users a calendar they cannot use.
 
-At the moment these pages are served only to the SchedJoules iOS and Android apps and to the [test key](https://github.com/schedjoules/calendar-store-api#set-yourself-up), and only when the request sends `features`. With the test key you can build and test the input step; with your own key the pages stay hidden, whatever the `features` parameter says. Contact support@schedjoules.com if you would like to offer them in your app.
+At the moment these pages are served only to the SchedJoules iOS and Android apps, and only when the request sends `features`. With your own key the pages stay hidden, whatever the `features` parameter says. Contact support@schedjoules.com if you would like to offer them in your app.
 
 ### Recognising a template
 
@@ -1606,6 +1601,7 @@ If you use a coding agent, point it at [llms-full.txt](https://github.com/schedj
 Breaking changes and deprecated features of the API.
 
 ### Done
+* **Public test key retired.** Since 2026-12-20 the public test key answers `403`. Request your own trial key at [schedjoules.com/api-key](https://www.schedjoules.com/api-key): it gives the same, the real catalogue with the next 5 events per calendar, for 30 days. See the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up).
 * **`events_updated_since` takes both formats everywhere.** Since 2026-11-27 every calendar accepts an ISO 8601 datetime or Unix time in seconds. Before, national holiday calendars read only Unix time and returned the whole calendar for a datetime, and the other calendars answered a Unix time with an error. See [Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/calendars.md#incremental-updates).
 * **Competition on matches.** Since 2026-11-21 JSCalendar list entries and event documents of a match carry `schedjoules.com:competition`. See [Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/calendars.md#the-document).
 * **Real calendars with the test key.** Since 2026-11-21 the public test key gets each calendar's own feed URL, and every feed serves that calendar's real events, limited to the next 5. Before, every calendar URL it returned served the same Moon Phases feed. See the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up).

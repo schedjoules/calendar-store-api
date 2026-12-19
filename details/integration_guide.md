@@ -13,7 +13,7 @@ JSCalendar can be used for subscribing and syncing too, but most calendar client
 
 ### Step 1: a key and the request basics
 
-Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to explore, and [request your own key](https://www.schedjoules.com/api-key) to build: it uses the account route of step 4, as production does. Every API request needs:
+[Request your own key](https://www.schedjoules.com/api-key) to explore and build: it uses the account route of step 4, as production does. Every API request needs:
 
 ```
 Authorization: Token token="{YOUR_API_KEY}"

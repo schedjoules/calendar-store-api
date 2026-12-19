@@ -6,12 +6,7 @@ Public calendars for your app: holidays, sports, TV, weather, financial events a
 
 ## Set Yourself Up
 
-Take a first look with our public test key. It gives the complete API, and every calendar returns its real events, limited to the next 5:
-```
-curl 'https://api.schedjoules.com/pages/115673' -H 'Authorization: Token token="0443a55244bb2b6224fd48e0416f0d9c"'
-```
-
-Then build with your own key, in four steps.
+Build with your own key, in four steps.
 
 ### 1. Request a key
 

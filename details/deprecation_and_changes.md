@@ -3,6 +3,7 @@
 Breaking changes and deprecated features of the API.
 
 ### Done
+* **Public test key retired.** Since 2026-12-20 the public test key answers `403`. Request your own trial key at [schedjoules.com/api-key](https://www.schedjoules.com/api-key): it gives the same, the real catalogue with the next 5 events per calendar, for 30 days. See the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up).
 * **`events_updated_since` takes both formats everywhere.** Since 2026-11-27 every calendar accepts an ISO 8601 datetime or Unix time in seconds. Before, national holiday calendars read only Unix time and returned the whole calendar for a datetime, and the other calendars answered a Unix time with an error. See [Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/calendars.md#incremental-updates).
 * **Competition on matches.** Since 2026-11-21 JSCalendar list entries and event documents of a match carry `schedjoules.com:competition`. See [Calendars](https://github.com/schedjoules/calendar-store-api/blob/master/details/calendars.md#the-document).
 * **Real calendars with the test key.** Since 2026-11-21 the public test key gets each calendar's own feed URL, and every feed serves that calendar's real events, limited to the next 5. Before, every calendar URL it returned served the same Moon Phases feed. See the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up).
