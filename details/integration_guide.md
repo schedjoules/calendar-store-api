@@ -13,7 +13,7 @@ JSCalendar can be used for subscribing and syncing too, but most calendar client
 
 ### Step 1: a key and the request basics
 
-Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to explore, and [request your own key](https://www.schedjoules.com/api-key) to build: it uses the account route of step 3, as production does. Every API request needs:
+Use the test key from the [README](https://github.com/schedjoules/calendar-store-api#set-yourself-up) to explore, and [request your own key](https://www.schedjoules.com/api-key) to build: it uses the account route of step 4, as production does. Every API request needs:
 
 ```
 Authorization: Token token="{YOUR_API_KEY}"
@@ -30,7 +30,7 @@ Send `locale` (the user's language) and `location` (the user's country) on page 
 
 Add search with `GET /pages/search?q=...` (3 characters or more). For the screens around it, see [A Basic UI](https://github.com/schedjoules/calendar-store-api/blob/master/details/ui.md). See [Pages](https://github.com/schedjoules/calendar-store-api/blob/master/details/pages.md) and [Search](https://github.com/schedjoules/calendar-store-api/blob/master/details/search.md).
 
-Store the `item_id` of each calendar the user subscribes to: you need it later (step 5).
+Store the `item_id` of each calendar the user subscribes to: you need it later (step 6).
 
 ### Step 3: build the feed URL
 
@@ -42,12 +42,37 @@ Take the calendar item's `url` as it is, and append the user identifier:
 
 Rules:
 * `u` is a random identifier you create once per user (or install), at least 20 characters. A UUID works. Use the same value for every feed of that user, and as the account id in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md).
-* **Register the user first** when your key uses the account route (every key requested at schedjoules.com/api-key does): `POST /accounts/{u}/licenses` with a `product_id` and an `expiration_date`, see [Accounts](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md). Until then, and after that date, every feed of that user answers the `expired_subscription` placeholder (step B2). The test key does not need it.
+* On a key that uses the account route, the feed serves events only once the user is registered (step 4).
 * Never remove or change the other parameters, `x` in particular: it identifies your API key on the feed.
 * A `url` that contains `{placeholders}` is a template. Fill every placeholder first (the weather calendar's `{location}` and units, see [Weather](https://github.com/schedjoules/calendar-store-api/blob/master/details/weather.md)). Never fetch or subscribe to a URL that still contains `{` or `%7B`.
 * The feed URL is per user. Do not log it or send it to analytics.
 
-### Step 4: choose a track
+### Step 4: register each user
+
+Keys requested at [schedjoules.com/api-key](https://www.schedjoules.com/api-key) use the account route: a user's feeds serve events only while that user has an active license, and you are the one who registers it. This is what lets you start, extend and stop calendars per user, on every device the user subscribed on. The test key does not use it. On other keys the request answers `405` until we enable it.
+
+Register a user once when they first get calendars (at install, sign-up or purchase), with the same `u` as in their feed URLs:
+
+```
+curl -X POST https://api.schedjoules.com/accounts/{u}/licenses -H "Content-Type: application/json" -H 'Authorization: Token token="{YOUR_API_KEY}"' -d '{"product_id": "premium", "expiration_date": "2027-01-31T23:59:59Z"}'
+```
+
+```
+{"account_id": "{u}", "licenses": [{"license_id": "premium", "expiration_date": "2027-01-31T23:59:59Z"}]}
+```
+
+* `{u}`: the user identifier from step 3. The account is created on the first request.
+* `product_id`: any name for what the user has, for example your plan or its store product id. Posting the same `product_id` again replaces its date.
+* `expiration_date`: ISO 8601 in UTC. Until then the user's feeds serve events.
+
+Then keep it current:
+* **Extend:** post the same `product_id` with a later date, for example on every renewal.
+* **Stop:** post a date in the past. From the next refresh, the user's feeds answer the `expired_subscription` placeholder (step B2) instead of events, also in calendars the user subscribed outside your app.
+* **Check:** `GET /accounts/{u}/licenses` returns the same response without changing anything.
+
+A user who was never registered gets the same `expired_subscription` placeholder. See [Accounts](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md).
+
+### Step 5: choose a track
 
 | Your app | Track | Format |
 |---|---|---|
@@ -92,7 +117,7 @@ A feed never answers an access problem with an HTTP error. It answers `200` with
 |---|---|---|
 | `no_access@schedjoules.com` | The URL is wrong: missing or invalid `x`, missing `u`, inactive key | A bug on your side. Do not show it as an event; log it and fix the URL |
 | `expired_subscription@schedjoules.com` | The user has no active license in the [Accounts API](https://github.com/schedjoules/calendar-store-api/blob/master/details/accounts.md): never registered, or the expiration date passed | Register or renew the user (step 3); keep or hide the calendar |
-| `expired_{language}@schedjoules.com` | The calendar itself was retired | Remove the subscription, or offer a replacement (step 5) |
+| `expired_{language}@schedjoules.com` | The calendar itself was retired | Remove the subscription, or offer a replacement (step 6) |
 | `empty_{item_id}@schedjoules.com` | The calendar has no events in the date range right now | A normal state. Show "no upcoming events" rather than the event |
 
 The placeholder events also carry `CATEGORIES:Expired` or `CATEGORIES:No access`. A placeholder feed also changes `X-WR-CALNAME` (for example to "You have no access to this calendar"): never copy it over the name you show for the calendar. Example feeds: [examples/feeds](https://github.com/schedjoules/calendar-store-api/tree/master/examples/feeds).
@@ -110,7 +135,7 @@ The placeholder events also carry `CATEGORIES:Expired` or `CATEGORIES:No access`
 
 ### Both tracks
 
-#### Step 5: replaced calendars
+#### Step 6: replaced calendars
 
 A calendar can be replaced by a newer one, for example a sport season by the next. The old feed URL keeps working and serves the new content, so nothing breaks. To update what you store and show:
 
@@ -126,7 +151,7 @@ GET /pages/{calendar_id}/ultimate_successor
 
 returns `{"requested_id": "...", "successor_id": "...", "in_api": true}` for the `calendar_id` in a feed URL (`/calendars/{calendar_id}`).
 
-#### Step 6: errors
+#### Step 7: errors
 
 API errors (not feeds or JSCalendar documents) answer with an HTTP status and:
 
@@ -147,6 +172,7 @@ API errors (not feeds or JSCalendar documents) answer with an HTTP status and:
 - [ ] Every request sends the `Authorization` header; responses are parsed leniently
 - [ ] Catalogue browsing with `locale` and `location` from the device, following redirects
 - [ ] Feed URL = item `url` + `&u=`, templates filled, nothing else changed
+- [ ] Keys on the account route: every `u` registered before its first feed request; renewals and cancellations posted
 - [ ] Feed URLs never logged
 
 Track A, events in your app:
